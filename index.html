@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree from code</title>
+  <meta name="description" content="I'm building a tree in code until it matches a photo of a real one. So far it's bald.">
+  <meta name="theme-color" content="#2ba8fd">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='6' r='5.5' fill='%23ea7a1c'/><path d='M7 15V8L4.5 5.5M8 9l3-3M7 15h2V8' stroke='%232d180f' stroke-width='1.6' fill='none'/></svg>">
+  <link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" tabindex="0" role="img" aria-label="A bare tree on a hill in front of a low sun. Use the left and right arrow keys to turn it."></canvas>
+  <canvas id="real" hidden></canvas>
+  <header>
+    <h1>Tree from code</h1>
+    <p id="hint">Drag to turn it.</p>
+  </header>
+  <main class="panel">
+    <div class="tabs" role="group" aria-label="Which tree to grow">
+      <button id="rule" type="button" aria-pressed="true">Just the rule</button>
+      <button id="copy" type="button" aria-pressed="false">Copy the photo</button>
+    </div>
+    <pre tabindex="0" aria-label="The code growing this tree"><code id="code"></code></pre>
+    <section id="rule-controls">
+      <label for="times"><span>times</span><input id="times" type="range" min="1" max="12" value="11"></label>
+      <label for="angle"><span>angle</span><input id="angle" type="range" min="4" max="60" value="25"></label>
+    </section>
+    <section id="copy-controls" hidden>
+      <label for="grown"><span>grow</span><input id="grown" type="range" min="0" max="100" value="100"></label>
+      <label for="compare"><span>compare</span><input id="compare" type="range" min="0" max="100" value="0"></label>
+    </section>
+    <p id="score" role="status"></p>
+    <p class="small"><a href="https://github.com/SafaSalam/tree-from-code">See all the code</a></p>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
