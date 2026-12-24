@@ -8,6 +8,6 @@ export const RULE = `function grow(branch, times) {
   grow(right, times - 1);
 }`;
 
-export const COPY = `const dots = dotsInside(hasTree, count, roll);
-growTowards(tree, dots, roll);
+export const COPY = `const dots = fillWithDots(hasTree, count);
+growTowards(tree, dots);
 if (dot.away < REACHED) return false;`;

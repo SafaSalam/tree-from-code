@@ -29,7 +29,8 @@ const LIMBS = [
   [[222, 272, -0.2], [215, 240, -1.6], [200, 200, -2.8]],
 ];
 
-export function dotsInside(outline, count, roll) {
+function fillWithDots(outline, count) {
+  const roll = dice(11);
   const dots = [];
   while (dots.length < count) {
     const x = roll() * PHOTO.width;
@@ -44,7 +45,8 @@ export function dotsInside(outline, count, roll) {
   return dots;
 }
 
-function drawLimbs(tree, roll) {
+function drawLimbs(tree) {
+  const roll = dice(7);
   for (const [first, ...rest] of LIMBS) {
     const start = tree.length ? tree.reduce((best, b, i) => (size(minus(b.at, toWorld(...first))) < size(minus(tree[best].at, toWorld(...first))) ? i : best), 0) : -1;
     let from = start;
@@ -64,7 +66,8 @@ function drawLimbs(tree, roll) {
   }
 }
 
-function growTowards(tree, dots, roll) {
+function growTowards(tree, dots) {
+  const roll = dice(5);
   let seen = 0;
   while (dots.length && seen < tree.length) {
     const fresh = Float32Array.from(tree.slice(seen).flatMap((b) => b.at));
@@ -121,11 +124,10 @@ function thicken(tree) {
 }
 
 export function photoTree(count = 11000) {
-  const roll = dice(7);
   const tree = [];
-  drawLimbs(tree, roll);
-  const dots = dotsInside(hasTree, count, roll);
-  growTowards(tree, dots, roll);
+  drawLimbs(tree);
+  const dots = fillWithDots(hasTree, count);
+  growTowards(tree, dots);
   thicken(tree);
   // When each bit appears: how far it is from the ground, along the branches.
   for (const b of tree) b.born = b.from < 0 ? 0 : tree[b.from].born + size(minus(b.at, tree[b.from].at));
