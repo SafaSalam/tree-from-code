@@ -23,6 +23,7 @@ let quality = 1;
 let gaps = [];
 let previous = 0;
 let before = '';
+let still = 0;
 let resets = 0;
 
 const steps = () => Number($('times').value);
@@ -54,12 +55,12 @@ function describe() {
   $('rule-controls').hidden = !rule;
   $('copy-controls').hidden = rule;
   if (rule) {
-    $('code').innerHTML = `${RULE}\n\ngrow(trunk, <b>${steps()}</b>);  <b>// ${$('angle').value} degrees</b>`;
+    $('code').innerHTML = `grow(trunk, <b>${steps()}</b>); <b>// ${$('angle').value} degrees</b>\n\n${RULE}`;
   } else $('code').textContent = COPY;
   if (rule) {
     const many = 2 ** steps() - 1;
     $('score').textContent = many === 1 ? 'One branch. Technically a stick.' : `${many.toLocaleString('en')} branches from one rule.`;
-  } else if (growing !== null) $('score').textContent = 'Every branch grows to its nearest dots.';
+  } else if (growing !== null) $('score').textContent = 'Every branch grows towards the dots near it.';
   else $('score').textContent = `Matches the photo: ${Math.round(score * 100)}%. It's bald.`;
 }
 
@@ -82,9 +83,9 @@ function choose(mode) {
   regrow();
 }
 
-function paint(rect) {
+function paint(rect, detail) {
   const { clientWidth: w, clientHeight: h } = canvas;
-  const scale = Math.min(Math.min(devicePixelRatio || 1, 2) * quality, Math.sqrt(5e6 / (w * h)));
+  const scale = Math.min(Math.min(devicePixelRatio || 1, 2) * detail, Math.sqrt(5e6 / (w * h)));
   const size = [Math.round(w * scale), Math.round(h * scale)];
   if (canvas.width !== size[0] || canvas.height !== size[1]) [canvas.width, canvas.height] = size;
   const rule = now.mode === 'rule';
@@ -147,10 +148,16 @@ function frame(at) {
   }
   const rect = layout();
   const key = JSON.stringify([rect, now, growing === null, canvas.clientWidth, canvas.clientHeight, devicePixelRatio]);
-  if (key === before && growing === null) return void (gaps = []);
+  if (key === before && growing === null) {
+    // Nothing is moving, so there's time for one sharp picture. Then stop.
+    gaps = [];
+    if (++still === 8 && quality < 1) paint(rect, 1);
+    return;
+  }
   before = key;
-  keepUp(gap);
-  paint(rect);
+  if (still < 8) keepUp(gap);
+  still = 0;
+  paint(rect, quality);
   wipe(rect);
 }
 
