@@ -10,7 +10,7 @@ export function grow(branch, times) {
 }
 
 export class Branch {
-  constructor(tree, angle, from = 0, way = [0, 1, 0], side = [1, 0, 0], length = 2.3, thick = 0.27) {
+  constructor(tree, angle, from = 0, way = [0, 1, 0], side = [0, 0, 1], length = 2.3, thick = 0.27) {
     Object.assign(this, { tree, angle, from, way, side, length, thick });
   }
 
