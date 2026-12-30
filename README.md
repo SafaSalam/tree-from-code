@@ -1,5 +1,7 @@
 # Tree from code
 
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
 ![A bare tree on a hill in front of a low sun, drawn by code](images/preview.jpg)
 
 I'm building a tree in code until it matches a photo of a real one. Every episode adds something new, and at the end the code scores how close it got.
