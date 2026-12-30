@@ -1,5 +1,7 @@
 # Tree from code
 
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
 ![A bare tree on a hill in front of a low sun, drawn by code](images/preview.jpg)
 
 I'm building a tree in code until it matches a photo of a real one. Every episode adds something new, and at the end the code scores how close it got.
@@ -49,3 +51,15 @@ node --test
 - `src/app.js`: the page
 
 No 3D library. Built with help from AI. The fonts are [Bagel Fat One](https://github.com/JAMO-TYPEFACE/BagelFat), [Figtree](https://github.com/erikdkennedy/figtree) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the Open Font License (see `fonts/`).
+
+## The series
+
+Learning computer graphics from scratch, by philsafa.
+
+| Day | Project |
+| --- | --- |
+| 1 | [Tiny graphics engine](https://github.com/SafaSalam/tiny-graphics-engine): a photo rebuilt from straight lines |
+| 2 | [A cat behind a black hole](https://github.com/SafaSalam/black-hole): light bent live in the browser |
+| 3 | [This cat is one flat photo](https://github.com/SafaSalam/cat-3d): a 3D engine in plain JavaScript |
+| 3 | [Eau de chat](https://github.com/SafaSalam/eau-de-chat): why glass looks like glass |
+| 4 | [Tree from code](https://github.com/SafaSalam/tree-from-code): a tree grown to match a photo |
